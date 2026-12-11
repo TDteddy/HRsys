@@ -2,7 +2,11 @@
     // Database configuration
     $dbHost     = "event-price.com";
     $dbUsername = "dbuser";
-    $dbPassword = "asdfqwerty@1234*";
+    $dbPassword = getenv('HR_DB_PASSWORD');
+    if ($dbPassword === false || $dbPassword === '') {
+        http_response_code(500);
+        exit('Database configuration is missing.');
+    }
     $dbName     = "links";
 
     // Create database connection

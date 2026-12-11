@@ -16,7 +16,11 @@ function downloadResult($workername) {
     $host = "event-price.com";
     $db = "links";
     $user = "dbuser";
-    $pass = "asdfqwerty@1234*";
+    $pass = getenv('HR_DB_PASSWORD');
+    if ($pass === false || $pass === '') {
+        http_response_code(500);
+        exit('Database configuration is missing.');
+    }
     
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8", $user, $pass);
     
